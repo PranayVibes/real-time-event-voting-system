@@ -247,4 +247,3 @@ farewell-voting/
 
 ---
 
-Made with ❤️ for Class of 2026
