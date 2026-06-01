@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --crimson: #8B0000;
+  --crimson-light: #C41E3A;
+  --crimson-dark: #4A0000;
+  --gold: #D4AF37;
+  --gold-light: #F0D060;
+  --gold-dark: #A88820;
+  --bg-dark: #0D0005;
+  --bg-mid: #1A000A;
+  --bg-card: rgba(26, 0, 10, 0.8);
+  --text-primary: #F5E6D3;
+  --text-muted: #A07060;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Spotlight background effect */
+.spotlight-bg {
+  background: 
+    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(139, 0, 0, 0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 20% 100%, rgba(139, 0, 0, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #0D0005 0%, #1A0008 50%, #0D0005 100%);
+  min-height: 100vh;
+}
+
+/* Gold text gradient */
+.gold-text {
+  background: linear-gradient(135deg, #D4AF37 0%, #F0D060 40%, #D4AF37 60%, #A88820 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Crimson text gradient */
+.crimson-text {
+  background: linear-gradient(135deg, #C41E3A 0%, #E53E5E 50%, #C41E3A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Card styles */
+.glass-card {
+  background: rgba(20, 0, 8, 0.7);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.gold-card {
+  background: linear-gradient(135deg, rgba(20, 0, 8, 0.9) 0%, rgba(40, 10, 5, 0.9) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.05), inset 0 1px 0 rgba(212, 175, 55, 0.1);
+}
+
+/* Button styles */
+.btn-gold {
+  background: linear-gradient(135deg, #D4AF37 0%, #F0D060 50%, #D4AF37 100%);
+  color: #1A0008;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-crimson {
+  background: linear-gradient(135deg, #8B0000 0%, #C41E3A 50%, #8B0000 100%);
+  color: #F5E6D3;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-crimson:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(139, 0, 0, 0.5);
+}
+
+/* Candidate card hover */
+.candidate-card {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.candidate-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 175, 55, 0.6) !important;
+  box-shadow: 0 10px 40px rgba(212, 175, 55, 0.15);
+}
+
+.candidate-card.selected {
+  border-color: #D4AF37 !important;
+  background: rgba(212, 175, 55, 0.1) !important;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+}
+
+.candidate-card.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.6) 50%, transparent 100%);
+}
+
+/* Countdown timer */
+.countdown-ring {
+  animation: countdownPulse 1s ease-in-out infinite;
+}
+
+@keyframes countdownPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+}
+
+/* Shimmer animation */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.05) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0005;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 3px;
+}
+
+/* Vote success animation */
+@keyframes voteSuccess {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.vote-success {
+  animation: voteSuccess 0.4s ease-in-out;
+}
+
+/* Fade-in stagger for cards */
+.stagger-item {
+  opacity: 0;
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0.1s; }
+.stagger-item:nth-child(2) { animation-delay: 0.2s; }
+.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(4) { animation-delay: 0.4s; }
+.stagger-item:nth-child(5) { animation-delay: 0.5s; }
+.stagger-item:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bar chart animations */
+.bar-fill {
+  transition: width 1s ease-in-out;
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .spotlight-bg {
+    background:
+      radial-gradient(ellipse 120% 40% at 50% -10%, rgba(139, 0, 0, 0.4) 0%, transparent 60%),
+      linear-gradient(180deg, #0D0005 0%, #1A0008 50%, #0D0005 100%);
+  }
+}
